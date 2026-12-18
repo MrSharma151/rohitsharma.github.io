@@ -14,8 +14,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        mono: ['JetBrains Mono', 'monospace'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Funnel Display', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -51,18 +50,9 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        terminal: {
-          green: "hsl(var(--terminal-green))",
-        },
-        azure: {
-          DEFAULT: "hsl(var(--azure-blue))",
-        },
-        docker: {
-          DEFAULT: "hsl(var(--docker-blue))",
-        },
-        kubernetes: {
-          DEFAULT: "hsl(var(--kubernetes-blue))",
-        },
+        ink: "hsl(var(--ink) / <alpha-value>)",
+        ember: "hsl(var(--ember) / <alpha-value>)",
+        cobalt: "hsl(var(--cobalt) / <alpha-value>)",
       },
       borderRadius: {
         lg: "var(--radius)",
