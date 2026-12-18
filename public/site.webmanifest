@@ -1,0 +1,11 @@
+{
+  "name": "Rohit Sharma, DevOps Engineer",
+  "short_name": "Rohit Sharma",
+  "icons": [
+    { "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/favicon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "background_color": "#07080f",
+  "theme_color": "#07080f",
+  "display": "browser"
+}

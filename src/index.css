@@ -1,64 +1,34 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    /* Dark DevOps Terminal Theme */
-    --background: 222 47% 5%;
-    --foreground: 210 40% 96%;
-
-    --card: 222 47% 8%;
-    --card-foreground: 210 40% 96%;
-
-    --popover: 222 47% 8%;
-    --popover-foreground: 210 40% 96%;
-
-    /* Cyan accent - DevOps/Cloud themed */
-    --primary: 186 100% 50%;
-    --primary-foreground: 222 47% 5%;
-
-    /* Darker secondary */
-    --secondary: 222 30% 12%;
-    --secondary-foreground: 210 40% 96%;
-
-    --muted: 222 30% 15%;
-    --muted-foreground: 215 20% 55%;
-
-    /* Green accent for success/active states */
-    --accent: 142 76% 45%;
-    --accent-foreground: 222 47% 5%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 222 30% 18%;
-    --input: 222 30% 18%;
-    --ring: 186 100% 50%;
-
+    --background: 225 30% 96%;
+    --foreground: 232 45% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 232 45% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 232 45% 8%;
+    --primary: 238 85% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 225 24% 90%;
+    --secondary-foreground: 232 45% 8%;
+    --muted: 225 24% 90%;
+    --muted-foreground: 230 14% 38%;
+    --accent: 225 24% 90%;
+    --accent-foreground: 232 45% 8%;
+    --destructive: 0 72% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 225 18% 80%;
+    --input: 225 18% 80%;
+    --ring: 238 85% 55%;
     --radius: 0.75rem;
 
-    /* Custom DevOps colors */
-    --terminal-green: 142 76% 45%;
-    --azure-blue: 207 90% 54%;
-    --docker-blue: 207 85% 51%;
-    --kubernetes-blue: 213 85% 57%;
-    --glow-cyan: 186 100% 50%;
-    
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(186 100% 50%), hsl(207 90% 54%));
-    --gradient-hero: linear-gradient(180deg, hsl(222 47% 5%) 0%, hsl(222 47% 8%) 100%);
-    --gradient-card: linear-gradient(135deg, hsl(222 47% 8%) 0%, hsl(222 47% 10%) 100%);
-    
-    /* Shadows */
-    --shadow-glow: 0 0 30px hsl(186 100% 50% / 0.15);
-    --shadow-card: 0 4px 24px hsl(0 0% 0% / 0.4);
-
-    /* Typography */
-    --font-mono: 'JetBrains Mono', monospace;
-    --font-sans: 'Inter', system-ui, sans-serif;
+    --ink: 232 45% 5%;
+    --ember: 12 100% 68%;
+    --cobalt: 238 100% 60%;
+    --lilac: 238 100% 88%;
   }
 
   * {
@@ -70,121 +40,321 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
-    font-family: var(--font-sans);
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  /* Two-tone ring stays visible on every section colour */
+  :focus-visible {
+    outline: 3px solid white;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 7px hsl(var(--ink));
   }
 
   ::selection {
-    background: hsl(var(--primary) / 0.3);
-    color: hsl(var(--foreground));
+    background: hsl(var(--ember));
+    color: hsl(var(--ink));
   }
 }
 
 @layer components {
-  .font-mono {
-    font-family: var(--font-mono);
+  .skip-link {
+    @apply fixed left-3 top-3 z-[60] -translate-y-24 rounded-full bg-white px-5 py-3 font-semibold text-ink focus:translate-y-0;
   }
 
-  .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-primary);
+  .wrap {
+    @apply mx-auto w-full max-w-[84rem] px-5 md:px-10;
   }
 
-  .glow-text {
-    text-shadow: 0 0 20px hsl(var(--primary) / 0.5);
+  .section {
+    @apply py-24 md:py-36;
   }
 
-  .glow-border {
-    box-shadow: var(--shadow-glow);
-  }
-
-  .card-glass {
-    @apply bg-card/80 backdrop-blur-sm border border-border rounded-lg;
-    box-shadow: var(--shadow-card);
-  }
-
-  .terminal-prompt::before {
-    content: '$ ';
-    @apply text-accent font-mono;
-  }
-
-  .skill-tag {
-    @apply px-3 py-1.5 rounded-md text-sm font-medium bg-secondary border border-border 
-           hover:border-primary/50 hover:bg-primary/10 transition-all duration-300;
-  }
-
-  .nav-link {
-    @apply relative text-muted-foreground hover:text-foreground transition-colors duration-300;
-  }
-
-  .nav-link::after {
-    @apply content-[''] absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300;
-  }
-
-  .nav-link:hover::after {
-    @apply w-full;
+  .display {
+    @apply text-balance font-semibold leading-[0.98] tracking-[-0.035em];
   }
 
   .section-title {
-    @apply text-3xl md:text-4xl font-bold font-mono mb-2;
+    @apply display text-[clamp(2.4rem,5.4vw,5.25rem)];
   }
 
-  .section-subtitle {
-    @apply text-muted-foreground text-lg;
+  .bullets {
+    @apply list-disc space-y-3 pl-5 leading-relaxed marker:text-primary;
   }
 }
 
-@layer utilities {
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
+/* Words rise out of a clipped line. The padding keeps descenders from being cut off. */
+.rise-clip {
+  display: inline-block;
+  overflow: hidden;
+  margin: -0.12em -0.06em -0.2em;
+  padding: 0.12em 0.06em 0.2em;
+  vertical-align: top;
+}
+
+.rise {
+  display: inline-block;
+}
+
+/* Colour cards. `--accent` is the second colour in their diagrams. */
+.card-cobalt {
+  --surface: hsl(var(--cobalt));
+  --accent-fill: hsl(var(--ember));
+  color: white;
+}
+
+.card-ember {
+  --surface: hsl(var(--ember));
+  --accent-fill: white;
+  color: hsl(var(--ink));
+}
+
+.card-lilac {
+  --surface: hsl(var(--lilac));
+  --accent-fill: hsl(var(--cobalt));
+  color: hsl(var(--ink));
+}
+
+.card-ink {
+  --surface: hsl(var(--ink));
+  --accent-fill: hsl(var(--ember));
+  color: white;
+}
+
+[class*='card-'] {
+  background: var(--surface);
+}
+
+/* "How I work" steps sit on the dark page and alternate their second colour */
+.step {
+  --surface: hsl(var(--ink));
+  --accent-fill: hsl(var(--ember));
+}
+
+.step:nth-child(even) {
+  --accent-fill: hsl(238 100% 70%);
+}
+
+.diagram .line,
+.diagram .line-faint {
+  stroke: currentColor;
+}
+
+.diagram .line-faint {
+  opacity: 0.28;
+}
+
+.diagram .line-accented {
+  stroke: var(--accent-fill);
+}
+
+.diagram .line-card {
+  stroke: var(--surface);
+}
+
+.diagram .fill-solid,
+.diagram .fill-faint {
+  fill: currentColor;
+}
+
+.diagram .fill-faint {
+  opacity: 0.28;
+}
+
+.diagram .fill-accented {
+  fill: var(--accent-fill);
+}
+
+.diagram [class*='move-'] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .animate-pulse-glow {
-    animation: pulse-glow 2s ease-in-out infinite;
+  [data-reveal]:not([data-reveal='shown']) .rise {
+    transform: translateY(125%);
   }
 
-  .animate-typing {
-    animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+  .fade-up {
+    transition:
+      opacity 0.8s ease,
+      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+  .fade-up:not([data-reveal='shown']) {
+    opacity: 0;
+    transform: translateY(2rem);
   }
 
-  @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.3); }
-    50% { box-shadow: 0 0 40px hsl(var(--primary) / 0.5); }
+  .portrait-panel,
+  .portrait-photo {
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  @keyframes typing {
-    from { width: 0; }
-    to { width: 100%; }
+  .portrait-panel {
+    transform: translate(calc(var(--x, 0) * -10px), calc(var(--y, 0) * -8px));
   }
 
-  @keyframes blink-caret {
-    from, to { border-color: transparent; }
-    50% { border-color: hsl(var(--primary)); }
+  .portrait-photo {
+    transform: translateX(calc(var(--x, 0) * 8px));
   }
 
-  @keyframes fade-in-up {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  .portrait:not([data-reveal='shown']) .portrait-panel {
+    transform: scale(0.6);
   }
 
-  .animate-fade-in-up {
-    animation: fade-in-up 0.6s ease-out forwards;
+  .portrait:not([data-reveal='shown']) .portrait-photo {
+    transform: translateY(100%);
   }
 
-  .animation-delay-100 { animation-delay: 0.1s; }
-  .animation-delay-200 { animation-delay: 0.2s; }
-  .animation-delay-300 { animation-delay: 0.3s; }
-  .animation-delay-400 { animation-delay: 0.4s; }
-  .animation-delay-500 { animation-delay: 0.5s; }
+  .move-lens {
+    animation: lens 7s ease-in-out infinite;
+  }
+
+  .move-traffic {
+    animation: traffic 1.5s linear infinite;
+  }
+
+  .move-shake {
+    animation: shake 3.2s ease-in-out infinite;
+  }
+
+  .move-match {
+    animation: match 1.5s ease-in-out infinite;
+  }
+
+  .move-switch {
+    animation: switch 6.5s cubic-bezier(0.6, 0, 0.2, 1) infinite both;
+  }
+
+  .move-back {
+    animation: back 6.5s ease infinite;
+  }
+
+  .move-draw {
+    stroke-dasharray: 1;
+    animation: draw 6s ease-in-out infinite;
+  }
+
+  .move-pulse {
+    animation: pulse-dot 6s ease-out infinite;
+  }
+}
+
+@keyframes lens {
+  0%,
+  100% {
+    transform: translate(-90px, -110px);
+  }
+  25% {
+    transform: translate(70px, -60px);
+  }
+  50%,
+  75% {
+    transform: translate(0, 0);
+  }
+}
+
+/* One dash period of the two-lane diagram, and two of the single-lane one */
+@keyframes traffic {
+  to {
+    stroke-dashoffset: -115;
+  }
+}
+
+@keyframes shake {
+  0%,
+  35%,
+  100% {
+    transform: none;
+  }
+  42% {
+    transform: translateX(-14px) rotate(-9deg);
+  }
+  50% {
+    transform: translateX(14px) rotate(8deg);
+  }
+  58% {
+    transform: translateX(-9px) rotate(-5deg);
+  }
+  66% {
+    transform: translateX(6px) rotate(3deg);
+  }
+  74% {
+    transform: none;
+  }
+}
+
+@keyframes match {
+  50% {
+    transform: scale(1.14);
+  }
+}
+
+@keyframes switch {
+  0%,
+  5% {
+    transform: scale(0);
+  }
+  15%,
+  60% {
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    transform: scale(0);
+  }
+}
+
+@keyframes back {
+  0%,
+  50% {
+    opacity: 0.25;
+  }
+  62%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  55% {
+    transform: scale(0);
+  }
+  66% {
+    transform: scale(1.4);
+  }
+  76%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }
