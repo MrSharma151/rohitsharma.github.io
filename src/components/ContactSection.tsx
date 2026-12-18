@@ -20,7 +20,7 @@ export const ContactSection = () => {
   return (
     <section id="contact" className="section">
       <div className="wrap relative">
-        <DevOpsSign className="mb-10 h-52 w-full max-w-md lg:absolute lg:bottom-0 lg:right-10 lg:mb-0 lg:h-64 lg:w-[38vw] lg:max-w-[34rem]" />
+        <DevOpsSign className="mb-10 h-52 w-full max-w-md xl:absolute xl:bottom-0 xl:right-10 xl:mb-0 xl:h-64 xl:w-[34vw] xl:max-w-[34rem]" />
         <h2 data-reveal className="display max-w-[14ch] text-[clamp(2.7rem,7vw,7.5rem)]">
           <RiseText text="Running something that can't go down?" />
         </h2>
